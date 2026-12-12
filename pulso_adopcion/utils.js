@@ -52,8 +52,16 @@ function delete_duplicates(dataset){
 
 }
 
-function clean_columns (dataset){
+export function clean_columns (dataset){
+    return dataset.map(row => {
 
+        return Object.fromEntries(
+            Object.entries(row).map(([k,v])=>[
+                k,
+                typeof v === 'string' ? v.trim() : v
+            ])
+        );
+    });
 }
 
 function verify_scale (dataset, column){
