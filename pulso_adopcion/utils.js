@@ -92,8 +92,18 @@ export function clean_columns(dataset) {
     });
 }
 
-function verify_scale(dataset, column) {
+export function verify_null(dataset) {
 
+    //to get rows with null or empty values
+    return dataset.filter(row =>
+        Object.values(row).some(value =>
+
+            value === null ||
+            value === undefined || 
+            value === ''
+
+        )
+    );
 }
 
 function rename_columns(dataset, old_columns, new_columns) {
