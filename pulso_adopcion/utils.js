@@ -47,16 +47,24 @@ export function read_file(folder, file) {
 function explore_dataset(dataset) {
 }
 
-export function delete_duplicates(dataset, column){
-     return dataset.filter((obj, id, arr) =>
-    arr.findIndex(row => row[column] === obj[column]) === id);
+export function delete_duplicates(dataset, column) {
+     if (typeof column !== 'string' || column.trim() === '') {
+        throw new Error('Empty values are not allowed as column');
+    }
+
+    if (!dataset.some(row => Object.hasOwn(row, column))) {
+        throw new Error('The column does not exist in the dataset');
+    }
+
+    return dataset.filter((obj, id, arr) =>
+        arr.findIndex(row => row[column] === obj[column]) === id);
 }
 
-export function clean_columns (dataset){
+export function clean_columns(dataset) {
     return dataset.map(row => {
 
         return Object.fromEntries(
-            Object.entries(row).map(([k,v])=>[
+            Object.entries(row).map(([k, v]) => [
                 k,
                 typeof v === 'string' ? v.trim() : v
             ])
@@ -64,10 +72,10 @@ export function clean_columns (dataset){
     });
 }
 
-function verify_scale (dataset, column){
+function verify_scale(dataset, column) {
 
 }
 
-function rename_columns (dataset, old_columns, new_columns){
+function rename_columns(dataset, old_columns, new_columns) {
 
 }
