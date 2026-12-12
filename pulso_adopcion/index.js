@@ -11,11 +11,11 @@ let df = read_file(folder,file)
 df = modify_type(df)
 //console.log(df)
 
-df = verify_null(df)
-console.log(df)
+const null_rows = verify_null(df)
+//console.log(null_rows)
 
 df = clean_columns(df)
 //console.log(df)
 
 df = delete_duplicates(df,'ID_Respuesta')
-//console.log(df)
+console.log(df)
