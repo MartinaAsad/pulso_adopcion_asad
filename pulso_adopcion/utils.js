@@ -42,14 +42,40 @@ export function read_file(folder, file) {
     return dataframe;
 }
 
+export function normalize_date(value) {
+
+    if (value == null || value.trim() === '') {
+        return null;
+    }
+
+    let date = value.trim();
+
+    // Convert DD/MM/YYYY to YYYY-MM-DD
+    if (/^\d{2}\/\d{2}\/\d{4}$/.test(date)) {
+
+        const [day, month, year] = date.split('/');
+
+        date = `${year}-${month}-${day}`;
+    }
+
+    const parsed_date = new Date(date);
+
+    if (isNaN(parsed_date.getTime())) {
+        return null;
+    }
+
+    const normalized_date = parsed_date.toISOString().split('T')[0];
+
+    // Prevent invalid calendar dates from being automatically adjusted
+    return normalized_date === date ? normalized_date : null;
+}
+
 
 
 export function modify_type(dataset) {
     const new_df = dataset.map((row) => ({
         ID_Respuesta: String (row.ID_Respuesta),
-        Fecha: row.Fecha && !isNaN(new Date(row.Fecha).getTime())
-    ? new Date(row.Fecha).toISOString().split('T')[0]
-    : null ,
+        Fecha:normalize_date(row.Fecha) ,
         Sede: String (row.Sede),
         Area: String (row.Area),
         Seniority: String (row.Seniority),
