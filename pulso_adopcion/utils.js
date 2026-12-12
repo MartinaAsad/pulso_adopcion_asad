@@ -45,11 +45,11 @@ export function read_file(folder, file) {
 
 
 function explore_dataset(dataset) {
-  
 }
 
-function delete_duplicates(dataset){
-
+export function delete_duplicates(dataset, column){
+     return dataset.filter((obj, id, arr) =>
+    arr.findIndex(row => row[column] === obj[column]) === id);
 }
 
 export function clean_columns (dataset){
