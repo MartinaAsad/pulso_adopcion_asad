@@ -44,11 +44,31 @@ export function read_file(folder, file) {
 
 
 
-function explore_dataset(dataset) {
+export function modify_type(dataset) {
+    const new_df = dataset.map((row) => ({
+        ID_Respuesta: String (row.ID_Respuesta),
+        Fecha: row.Fecha && !isNaN(new Date(row.Fecha).getTime())
+    ? new Date(row.Fecha).toISOString().split('T')[0]
+    : null ,
+        Sede: String (row.Sede),
+        Area: String (row.Area),
+        Seniority: String (row.Seniority),
+        Modalidad: String (row.Modalidad),
+        Modulo_Principal: String (row.Modulo_Principal),
+        Adopcion: parseFloat(row.Adopcion),
+        Capacitacion: parseFloat(row.Capacitacion),
+        NPS_Plataforma: parseFloat(row.NPS_Plataforma),
+        Horas_Ahorradas: parseFloat(row.Horas_Ahorradas),
+        Tickets_Soporte: parseInt(row.Tickets_Soporte, 10),
+        Comentario:String (row.Comentario)
+    }))
+
+    return new_df
+
 }
 
 export function delete_duplicates(dataset, column) {
-     if (typeof column !== 'string' || column.trim() === '') {
+    if (typeof column !== 'string' || column.trim() === '') {
         throw new Error('Empty values are not allowed as column');
     }
 

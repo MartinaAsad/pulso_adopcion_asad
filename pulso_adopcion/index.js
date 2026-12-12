@@ -1,4 +1,4 @@
-import {read_file} from './utils.js';
+import {modify_type, read_file} from './utils.js';
 import { clean_columns } from './utils.js';
 import { delete_duplicates } from './utils.js';
 
@@ -7,6 +7,9 @@ const file='pulso_adopcion_crudo.csv'
 
 let df = read_file(folder,file)
 //console.log(df)
+
+df = modify_type(df)
+console.log(df)
 
 df = clean_columns(df)
 //console.log(df)
