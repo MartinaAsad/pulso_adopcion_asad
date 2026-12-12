@@ -1,0 +1,65 @@
+import path from 'node:path';
+import XLSX from 'xlsx';
+import { readFileSync } from 'node:fs';
+
+export function read_file(folder, file) {
+
+    const complete_path = path.join(folder, file);
+
+    const csv = readFileSync(complete_path, 'utf8');
+
+    //for the rows
+    const raw_workbook = XLSX.read(csv, {
+        type: 'string',
+        FS: ',',
+        raw: true
+    });
+
+    const raw_worksheet = raw_workbook.Sheets[
+        raw_workbook.SheetNames[0]
+    ];
+
+    const rows = XLSX.utils.sheet_to_json(raw_worksheet, {
+        header: 1
+    });
+
+
+    const corrected_csv = rows.map(row => row[0]).join('\n');
+
+    // for the columns
+    const workbook = XLSX.read(corrected_csv, {
+        type: 'string',
+        FS: ',',
+        raw: true
+    });
+
+    const worksheet = workbook.Sheets[workbook.SheetNames[0]];
+
+    const dataframe = XLSX.utils.sheet_to_json(worksheet, {
+        defval: null
+    });
+
+    return dataframe;
+}
+
+
+
+function explore_dataset(dataset) {
+  
+}
+
+function delete_duplicates(dataset){
+
+}
+
+function clean_columns (dataset){
+
+}
+
+function verify_scale (dataset, column){
+
+}
+
+function rename_columns (dataset, old_columns, new_columns){
+
+}
