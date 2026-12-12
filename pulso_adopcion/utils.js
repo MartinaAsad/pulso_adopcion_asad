@@ -74,19 +74,19 @@ export function normalize_date(value) {
 
 export function modify_type(dataset) {
     const new_df = dataset.map((row) => ({
-        ID_Respuesta: String (row.ID_Respuesta),
-        Fecha:normalize_date(row.Fecha) ,
-        Sede: String (row.Sede),
-        Area: String (row.Area),
-        Seniority: String (row.Seniority),
-        Modalidad: String (row.Modalidad),
-        Modulo_Principal: String (row.Modulo_Principal),
+        ID_Respuesta: String(row.ID_Respuesta),
+        Fecha: normalize_date(row.Fecha),
+        Sede: String(row.Sede),
+        Area: String(row.Area),
+        Seniority: String(row.Seniority),
+        Modalidad: String(row.Modalidad),
+        Modulo_Principal: String(row.Modulo_Principal),
         Adopcion: parseFloat(row.Adopcion),
         Capacitacion: parseFloat(row.Capacitacion),
         NPS_Plataforma: parseFloat(row.NPS_Plataforma),
         Horas_Ahorradas: parseFloat(row.Horas_Ahorradas),
         Tickets_Soporte: parseInt(row.Tickets_Soporte, 10),
-        Comentario:String (row.Comentario)
+        Comentario: String(row.Comentario)
     }))
 
     return new_df
@@ -125,13 +125,22 @@ export function verify_null(dataset) {
         Object.values(row).some(value =>
 
             value === null ||
-            value === undefined || 
+            value === undefined ||
             value === ''
 
         )
     );
 }
 
-function rename_columns(dataset, old_columns, new_columns) {
+export function get_unique_values(dataset){
+    const columns = Object.keys(dataset[0]);
 
+    const uniques = columns.reduce((acc, col) => {
+        acc[col] = [...new Set(dataset.map(row => row[col]))];
+        return acc;
+    }, {});
+
+    return uniques
 }
+
+export function normalize_text(dataset)
