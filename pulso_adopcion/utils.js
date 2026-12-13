@@ -126,7 +126,8 @@ export function verify_null(dataset) {
 
             value === null ||
             value === undefined ||
-            value === ''
+            value === '' ||
+            Number.isNaN(value)
 
         )
     );

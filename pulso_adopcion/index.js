@@ -10,7 +10,7 @@ df = modify_type(df)
 //console.log(df)
 
 const null_rows = verify_null(df)
-//console.log(null_rows)
+console.log(null_rows)
 
 df = clean_columns(df)
 //console.log(df)
@@ -24,5 +24,5 @@ df = delete_duplicates(df,'ID_Respuesta')
 df = normalize_text(df)
 //console.log(df)
 
-//const unique_values_2 = get_unique_values(df)
+const unique_values_2 = get_unique_values(df)
 //console.log(unique_values_2)
