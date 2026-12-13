@@ -192,13 +192,13 @@ export function normalize_number (dataset){
             const v = row[k];
 
             if (typeof v !== 'number' || !Number.isFinite(v)) {
-                errors.push(`${k}: Invalid numeric value`);
+                errors.push(`${k}: Numero invalido`);
 
             } else if (v < rule.min || v > rule.max) {
-                errors.push(`${k}: Value out of range (${v})`);
+                errors.push(`${k}: Numero fuera de rango (${v})`);
 
             } else if (rule.integer && !Number.isInteger(v)) {
-                errors.push(`${k}: Integer value required`);
+                errors.push(`${k}: Se requiere un numero entero`);
             }
 
         });
@@ -211,7 +211,7 @@ export function normalize_number (dataset){
 
             invalid_data.push({
                 ...row,
-                Rejection_Reason: errors.join('; ')
+                Motivo_Rechazo: errors.join('; ')
             });
 
         }
