@@ -69,7 +69,7 @@ web_modules/
 .env
 .env.*
 !.env.example
-
+pulsoadopcionasad-cf3e61d4a405.json
 
 # parcel-bundler cache (https://parceljs.org/)
 .cache
