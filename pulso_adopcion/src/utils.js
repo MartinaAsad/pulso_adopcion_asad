@@ -167,6 +167,8 @@ export function normalize_text(dataset){
                        .replace(/\bcordoba\b/gi, 'Córdoba')
                        .replace(/\brrhh\b/gi, 'RR.HH')
                         .replace(/\bSemi senior\b/gi, 'Semi Senior')
+                        .replace(/\bTecnologia\b/gi, 'Tecnología')
+                        .replace(/\bFull Remoto\b/gi, 'Remoto')
 
                     : v
             ])

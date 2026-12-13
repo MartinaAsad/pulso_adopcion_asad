@@ -33,7 +33,7 @@ const {valid_data, invalid_data} = normalize_number(df)
 df = valid_data
 
 console.log(invalid_data)
-//console.log(valid_data)
+console.log(valid_data)
 
 //INSERT 3 DATASET TO GOOGLE SHEET FILE
 await add_dataset(valid_data, 'clean_data');
