@@ -143,4 +143,28 @@ export function get_unique_values(dataset){
     return uniques
 }
 
-export function normalize_text(dataset)
+export function normalize_text(dataset){
+    return dataset.map(row =>
+
+        Object.fromEntries(
+            Object.entries(row).map(([k, v]) => [
+
+                k,
+
+                typeof v === 'string' &&
+                !['Comentario', 'ID_Respuesta', 'Fecha'].includes(k) //only clean string columns except 'Comentario', 'ID_Respuesta', 'Fecha'
+
+                    ? (v.charAt(0).toUpperCase() + //first character in Upper
+                       v.slice(1).toLowerCase())  // the rest of character in lower
+                       .replace(/(^|\s)\S/g, letter => letter.toUpperCase())
+                       .replace(/-/g, ' ') //replace - by ''
+                       .replace(/\bcrm\b/gi, 'CRM') //exception for the rule: word CRM
+                       .replace(/\bcordoba\b/gi, 'Córdoba')
+                       .replace(/\brrhh\b/gi, 'RR.HH')
+                        .replace(/\bSemi senior\b/gi, 'Semi Senior')
+
+                    : v
+            ])
+        )
+    );
+}

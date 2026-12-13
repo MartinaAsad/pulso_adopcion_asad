@@ -1,4 +1,4 @@
-import {modify_type, read_file, verify_null,get_unique_values,clean_columns,delete_duplicates} from './utils.js';
+import {modify_type, read_file, verify_null,get_unique_values,clean_columns,delete_duplicates, normalize_text} from './utils.js';
 
 const folder='file/'
 const file='pulso_adopcion_crudo.csv'
@@ -18,5 +18,11 @@ df = clean_columns(df)
 df = delete_duplicates(df,'ID_Respuesta')
 //console.log(df)
 
-const unique_values = get_unique_values(df)
-console.log(unique_values)
+//const unique_values = get_unique_values(df)
+//console.log(unique_values)
+
+df = normalize_text(df)
+//console.log(df)
+
+//const unique_values_2 = get_unique_values(df)
+//console.log(unique_values_2)
