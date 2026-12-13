@@ -169,3 +169,54 @@ export function normalize_text(dataset){
         )
     );
 }
+
+export function normalize_number (dataset){
+
+    const rules = {
+        Adopcion: { min: 1, max: 5, integer: true },
+        Capacitacion: { min: 1, max: 5, integer: true },
+        NPS_Plataforma: { min: 0, max: 10, integer: true },
+        Horas_Ahorradas: { min: 0, max: 100, integer: false },
+        Tickets_Soporte: { min: 0, max: 100, integer: true }
+    };
+
+    const valid_data=[]
+    const invalid_data=[]
+
+    dataset.forEach(row => {
+
+        const errors=[];
+
+        Object.entries(rules).forEach(([k, rule]) => {
+
+            const v = row[k];
+
+            if (typeof v !== 'number' || !Number.isFinite(v)) {
+                errors.push(`${k}: Invalid numeric value`);
+
+            } else if (v < rule.min || v > rule.max) {
+                errors.push(`${k}: Value out of range (${v})`);
+
+            } else if (rule.integer && !Number.isInteger(v)) {
+                errors.push(`${k}: Integer value required`);
+            }
+
+        });
+
+        if (errors.length === 0) {
+
+            valid_data.push(row);
+
+        } else {
+
+            invalid_data.push({
+                ...row,
+                Rejection_Reason: errors.join('; ')
+            });
+
+        }
+
+    });
+
+    return { valid_data, invalid_data };
+    }
