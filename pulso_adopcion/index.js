@@ -31,4 +31,4 @@ const {valid_data, invalid_data} = normalize_number(df)
 
 df = valid_data
 
-console.log(invalid_data)
+//console.log(invalid_data)
