@@ -39,7 +39,7 @@ export function read_file(folder, file) {
         defval: null
     });
 
-    return dataframe;
+    return dataframe; //is a json file with key (name of column) and value (row)
 }
 
 export function normalize_date(value) {
@@ -48,7 +48,7 @@ export function normalize_date(value) {
         return null;
     }
 
-    let date = value.trim();
+    let date = value.trim(); //deletw hite spaces
 
     // Convert DD/MM/YYYY to YYYY-MM-DD
     if (/^\d{2}\/\d{2}\/\d{4}$/.test(date)) {
@@ -74,6 +74,7 @@ export function normalize_date(value) {
 
 export function modify_type(dataset) {
     const new_df = dataset.map((row) => ({
+        //column name   //data type
         ID_Respuesta: String(row.ID_Respuesta),
         Fecha: normalize_date(row.Fecha),
         Sede: String(row.Sede),
@@ -94,6 +95,8 @@ export function modify_type(dataset) {
 }
 
 export function delete_duplicates(dataset, column) {
+
+    //check before delete data
     if (typeof column !== 'string' || column.trim() === '') {
         throw new Error('Empty values are not allowed as column');
     }
@@ -102,6 +105,7 @@ export function delete_duplicates(dataset, column) {
         throw new Error('The column does not exist in the dataset');
     }
 
+    //delete duplicated data by column in parameter
     return dataset.filter((obj, id, arr) =>
         arr.findIndex(row => row[column] === obj[column]) === id);
 }
@@ -112,7 +116,7 @@ export function clean_columns(dataset) {
         return Object.fromEntries(
             Object.entries(row).map(([k, v]) => [
                 k,
-                typeof v === 'string' ? v.trim() : v
+                typeof v === 'string' ? v.trim() : v //delete white spaces only in string columns
             ])
         );
     });
@@ -120,7 +124,7 @@ export function clean_columns(dataset) {
 
 export function verify_null(dataset) {
 
-    //to get rows with null or empty values
+    //to get rows with null, empty, undefined or number with null values
     return dataset.filter(row =>
         Object.values(row).some(value =>
 
@@ -134,10 +138,10 @@ export function verify_null(dataset) {
 }
 
 export function get_unique_values(dataset){
-    const columns = Object.keys(dataset[0]);
+    const columns = Object.keys(dataset[0]); //save columns
 
     const uniques = columns.reduce((acc, col) => {
-        acc[col] = [...new Set(dataset.map(row => row[col]))];
+        acc[col] = [...new Set(dataset.map(row => row[col]))]; //iterate through each column and save everything in set structure (does not allow duplicates values)
         return acc;
     }, {});
 
@@ -172,6 +176,7 @@ export function normalize_text(dataset){
 
 export function normalize_number (dataset){
 
+    //set minimum and maximum value for each numeric column
     const rules = {
         Adopcion: { min: 1, max: 5, integer: true },
         Capacitacion: { min: 1, max: 5, integer: true },
@@ -191,8 +196,9 @@ export function normalize_number (dataset){
 
             const v = row[k];
 
+            //iterate through each number column to check if there is any invalid data
             if (typeof v !== 'number' || !Number.isFinite(v)) {
-                errors.push(`${k}: Numero invalido`);
+                errors.push(`${k}: Numero invalido`); //save in invalid_data array
 
             } else if (v < rule.min || v > rule.max) {
                 errors.push(`${k}: Numero fuera de rango (${v})`);
@@ -205,7 +211,7 @@ export function normalize_number (dataset){
 
         if (errors.length === 0) {
 
-            valid_data.push(row);
+            valid_data.push(row); //save valid data in valid_data array
 
         } else {
 
